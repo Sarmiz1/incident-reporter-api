@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src * 'self' data: blob: gap: 'unsafe-inline' 'unsafe-eval'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Incident Reporter</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<section id="auth" hidden>
+  <div class="auth-box">
+    <h1>Incident Reporter</h1>
+    <p class="sub">Report what is happening around you and see what others have reported.</p>
+    <div class="switch">
+      <button id="tab-login" class="on" type="button">Log in</button>
+      <button id="tab-register" type="button">Register</button>
+    </div>
+    <form id="auth-form" novalidate>
+      <input id="a-name" placeholder="Full name" autocomplete="name" hidden>
+      <input id="a-email" type="email" placeholder="Email" autocomplete="email">
+      <input id="a-pass" type="password" placeholder="Password (6+ characters)" autocomplete="current-password">
+      <button id="a-submit" class="primary" type="submit">Log in</button>
+    </form>
+  </div>
+</section>
+
+<section id="app" hidden>
+  <header>
+    <h1 id="title">Incidents</h1>
+    <button id="logout" class="link" type="button">Log out</button>
+  </header>
+
+  <main>
+    <div id="v-all">
+      <div id="chips" class="chips"></div>
+      <button id="refresh" class="link" type="button">Refresh</button>
+      <div id="list-all"></div>
+    </div>
+
+    <div id="v-report" hidden>
+      <form id="report-form" novalidate>
+        <label for="r-cat">Category</label>
+        <select id="r-cat"></select>
+        <label for="r-title">Title</label>
+        <input id="r-title" maxlength="120" placeholder="e.g. Car crash at the roundabout">
+        <label for="r-desc">What happened?</label>
+        <textarea id="r-desc" rows="4" placeholder="Describe the incident"></textarea>
+        <label>Location</label>
+        <div class="box"><span id="loc">Getting your location...</span>
+          <button id="relocate" class="link" type="button">Update location</button></div>
+        <label>Photos <span id="pcount" class="muted">(0 of 4)</span></label>
+        <div class="row">
+          <button id="p-camera" class="ghost" type="button">Take photo</button>
+          <button id="p-gallery" class="ghost" type="button">From gallery</button>
+        </div>
+        <div id="photos" class="thumbs"></div>
+        <button id="r-submit" class="primary" type="submit">Submit incident</button>
+      </form>
+    </div>
+
+    <div id="v-mine" hidden>
+      <div id="list-mine"></div>
+    </div>
+  </main>
+
+  <nav>
+    <button data-tab="all" class="on" type="button">All incidents</button>
+    <button data-tab="report" type="button">Report</button>
+    <button data-tab="mine" type="button">My reports</button>
+  </nav>
+</section>
+
+<div id="modal" hidden><div class="sheet" id="sheet"></div></div>
+<div id="toast" hidden></div>
+
+<script src="cordova.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

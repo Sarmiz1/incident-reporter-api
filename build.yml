@@ -1,0 +1,47 @@
+name: Build APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Set up the Cordova project
+        run: |
+          npm install -g cordova@13
+          cordova create build com.samueljoseph.incidentreporter IncidentReporter
+          rm -rf build/www/*
+          cp index.html style.css app.js config.js build/www/
+          cp config.xml build/config.xml
+
+      - name: Build the APK
+        working-directory: build
+        run: |
+          cordova platform add android@14
+          cordova build android --debug
+
+      - name: Collect the files to submit
+        run: |
+          mkdir submission
+          cp -r build/www submission/www
+          cp build/config.xml submission/config.xml
+          cp build/platforms/android/app/build/outputs/apk/debug/app-debug.apk submission/IncidentReporter.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: submission
+          path: submission

@@ -1,0 +1,60 @@
+:root{--bg:#faf6ee;--card:#fff;--text:#2a2118;--muted:#6b5d4d;--line:#e0d5c2;--accent:#a85630;--err:#b3261e}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.45;font-size:16px}
+[hidden]{display:none!important}
+input,select,textarea,button{font:inherit}
+input,select,textarea{width:100%;padding:.7rem .8rem;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--text);margin-bottom:.7rem}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+label{display:block;font-weight:600;font-size:.88rem;margin:.4rem 0 .3rem}
+.muted{color:var(--muted);font-weight:400}
+button{cursor:pointer;border:0}
+button:disabled{opacity:.6}
+.primary{width:100%;background:var(--accent);color:#fff;padding:.85rem;border-radius:10px;font-weight:600;margin-top:.4rem}
+.ghost{flex:1;background:#fff;border:1px solid var(--line);padding:.7rem;border-radius:10px;color:var(--text)}
+.link{background:none;color:var(--accent);font-weight:600;padding:.4rem 0}
+
+#auth{min-height:100%;display:flex;align-items:center;padding:1.25rem}
+.auth-box{width:100%;max-width:420px;margin:auto}
+.auth-box h1{font-size:1.7rem;margin-bottom:.3rem}
+.sub{color:var(--muted);margin-bottom:1.25rem}
+.switch{display:flex;gap:.4rem;margin-bottom:1rem}
+.switch button{flex:1;padding:.6rem;border-radius:10px;background:#efe8da;color:var(--muted);font-weight:600}
+.switch button.on{background:var(--accent);color:#fff}
+
+#app{height:100%;display:flex;flex-direction:column}
+header{display:flex;justify-content:space-between;align-items:center;padding:calc(.8rem + env(safe-area-inset-top)) 1rem .8rem;background:var(--card);border-bottom:1px solid var(--line)}
+header h1{font-size:1.2rem}
+main{flex:1;overflow-y:auto;padding:1rem}
+nav{display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;padding:.9rem .2rem;background:none;color:var(--muted);font-weight:600;font-size:.88rem}
+nav button.on{color:var(--accent);box-shadow:inset 0 3px 0 var(--accent)}
+
+.chips{display:flex;gap:.5rem;overflow-x:auto;padding-bottom:.5rem}
+.chip{flex:none;padding:.4rem .9rem;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--text);font-size:.88rem}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+
+.card{display:flex;gap:.8rem;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.8rem;margin-bottom:.75rem}
+.card img{width:76px;height:76px;object-fit:cover;border-radius:10px;flex:none;background:#efe8da}
+.card .ph{width:76px;height:76px;border-radius:10px;flex:none;background:#efe8da}
+.card h3{font-size:1rem;margin-bottom:.15rem}
+.tag{display:inline-block;font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.05em}
+.meta{font-size:.82rem;color:var(--muted)}
+.empty{text-align:center;color:var(--muted);padding:2.5rem 1rem}
+
+.box{display:flex;justify-content:space-between;align-items:center;gap:.6rem;background:#fff;border:1px solid var(--line);border-radius:10px;padding:.5rem .8rem;margin-bottom:.7rem;font-size:.92rem}
+.row{display:flex;gap:.6rem;margin-bottom:.7rem}
+.thumbs{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:.7rem}
+.thumbs div{position:relative}
+.thumbs img{width:76px;height:76px;object-fit:cover;border-radius:10px;display:block}
+.thumbs button{position:absolute;top:-6px;right:-6px;width:24px;height:24px;border-radius:50%;background:var(--err);color:#fff;font-size:.85rem;line-height:1}
+
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;z-index:20}
+.sheet{background:var(--bg);width:100%;max-height:90%;overflow-y:auto;border-radius:18px 18px 0 0;padding:1.1rem 1rem calc(1.1rem + env(safe-area-inset-bottom))}
+.sheet h2{font-size:1.2rem;margin:.2rem 0 .3rem}
+.sheet .pics{display:flex;gap:.5rem;overflow-x:auto;margin:.7rem 0}
+.sheet .pics img{height:200px;border-radius:12px}
+.sheet p{margin:.6rem 0;white-space:pre-wrap}
+.sheet a{color:var(--accent);font-weight:600}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#2a2118;color:#fff;padding:.7rem 1.1rem;border-radius:10px;z-index:30;max-width:90%;text-align:center;font-size:.92rem}
+#toast.err{background:var(--err)}
